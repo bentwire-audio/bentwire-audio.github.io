@@ -1,0 +1,31 @@
+{
+  "hub": {
+    "version": "0.1.0",
+    "url": "https://github.com/bentwire-audio/bentwire-audio.github.io/releases/download/hub-v0.1.0/BentwireHub-0.1.0-Windows-Setup.exe",
+    "sha256": "4db6f00563cb6d06478dd37b207c407732e19af3fde70009333647e23e212494",
+    "size": 4506222
+  },
+  "plugins": [
+    {
+      "id": "wireclip",
+      "name": "Wireclip",
+      "type": "Multiband clipper",
+      "description": "1–4 band clipping with 6 curves, up to 256x oversampling and LUFS metering.",
+      "version": "0.1.0",
+      "status": "available",
+      "appId": "{6B1E4D2A-7C3F-4E8B-9A51-2F0D8C6E4B17}",
+      "notes": [
+        {
+          "version": "0.1.0",
+          "items": [
+            "First release"
+          ]
+        }
+      ],
+      "url": "https://github.com/bentwire-audio/bentwire-audio.github.io/releases/download/wireclip-v0.1.0/Wireclip-0.1.0-Windows-Setup.exe",
+      "sha256": "4f21603a1212573fb301fd95edc22e83e4013e28a5d346f215e1f22b2a22bd24",
+      "size": 5528542,
+      "screenshot": "https://bentwire-audio.github.io/img/wireclip.png"
+    }
+  ]
+}
