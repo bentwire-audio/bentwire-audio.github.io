@@ -3,70 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bentwire Audio · Free audio plugins</title>
-  <meta name="description" content="Free audio plugins by Bentwire Audio. Get Wireclip, a multiband clipper, and install everything with Bentwire Hub.">
+  <title>Bentwire · Free pro-grade audio plugins</title>
+  <meta name="description" content="Free audio plugins by Bentwire. Wireclip is a multiband clipper with linear-phase crossovers, six clip curves and up to 256x oversampling. No account, no license key.">
+  <link rel="preload" href="fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="expect" href="#tile-wireclip" blocking="render">
+  <script>addEventListener("pagereveal", (e) => { if (e.viewTransition) document.documentElement.classList.add("vt-in"); });</script>
 </head>
 <body>
   <header class="bar">
-    <a class="logo" href="#top" aria-label="Bentwire Audio home"><span class="logo-a">BENTWIRE</span><span class="logo-b">Audio</span></a>
+    <a class="logo" href="./" aria-label="Bentwire home">BENTWIRE</a>
     <nav aria-label="Main">
       <a href="#plugins">Plugins</a>
       <a href="#hub">Hub</a>
+      <a href="manual/wireclip.html">Manual</a>
     </nav>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <h1>Free plugins, built to sound right.</h1>
-      <p>Mixing and mastering tools with no price tag, no account and no license keys. Install everything with Bentwire Hub.</p>
-      <div class="actions">
-        <a class="btn primary" href="https://github.com/bentwire-audio/bentwire-audio.github.io/releases/download/hub-v0.1.0/BentwireHub-0.1.0-Windows-Setup.exe">Download Bentwire Hub</a>
-        <a class="btn" href="#plugins">Browse plugins</a>
-      </div>
-      <p class="fine">Windows 10 and 11, 64-bit · VST3</p>
-    </section>
+  <main>
+    <section class="tiles" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="tiles-title">Pro‑grade plugins. <em>Free.</em> <span>No account, no license key, no catch.</span></h1>
 
-    <section id="plugins" aria-labelledby="plugins-title">
-      <h2 id="plugins-title">Plugins</h2>
-      <div class="grid">
-        <article class="card">
-          <img src="img/wireclip.png" alt="Wireclip plugin window showing the clipping waveform, spectrum, band controls and meters" width="1200" height="720">
-          <div class="card-body">
-            <h3>Wireclip <span>Multiband clipper</span></h3>
-            <p>1–4 band clipping with linear-phase crossovers, 6 clip curves, up to 256x oversampling when rendering, and peak, RMS and LUFS metering.</p>
-            <ul class="facts">
-              <li><b>v0.1.0</b></li>
-              <li>VST3</li>
-              <li>Windows 64-bit</li>
-            </ul>
-            <div class="card-actions">
-              <a class="btn primary" href="#hub">Get it with Hub</a>
-              <a class="btn" href="https://github.com/bentwire-audio/bentwire-audio.github.io/releases/download/wireclip-v0.1.0/Wireclip-0.1.0-Windows-Setup.exe">Installer only</a>
-            </div>
+      <article class="tile feature" id="tile-wireclip">
+        <img src="img/wireclip.png" alt="" width="1200" height="720" style="view-transition-name: wireclip-shot">
+        <div class="tile-body">
+          <h2><a href="wireclip.html" style="view-transition-name: wireclip-title">Wireclip</a></h2>
+          <p class="tile-tag">Multiband clipper</p>
+          <p class="tile-meta"><span class="mono">v0.1.0</span> · VST3 · Windows · <span class="mono">$0</span></p>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/bentwire-audio/bentwire-audio.github.io/releases/download/wireclip-v0.1.0/Wireclip-0.1.0-Windows-Setup.exe">Download</a>
+            <a class="btn" href="wireclip.html">Learn more</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="tile-row">
+        <article class="tile">
+          <img src="img/hub.png" alt="" width="700" height="716">
+          <div class="tile-body">
+            <h2><a href="#hub">Bentwire Hub</a></h2>
+            <p class="tile-tag">Install and update every plugin</p>
           </div>
         </article>
-        <article class="card soon" aria-label="More plugins coming soon">
-          <div class="soon-art">More on the way</div>
-          <div class="card-body">
-            <h3>Coming soon</h3>
-            <p>New plugins show up in Bentwire Hub as soon as they're released.</p>
+        <article class="tile soon">
+          <div class="tile-body">
+            <h2>Next plugin</h2>
+            <p class="tile-tag">In development. It shows up here and in Bentwire Hub when it's released.</p>
           </div>
         </article>
       </div>
     </section>
 
-    <section id="hub" class="hub" aria-labelledby="hub-title">
+    <section class="specs" id="plugins" aria-labelledby="specs-title">
+      <div class="specs-head">
+        <h2 id="specs-title">The spec sheet of a pro plugin. <em>The price of none.</em></h2>
+        <p>Every Bentwire plugin is free to download and use, with no account, trial or license key. Install and update them all with Bentwire Hub.</p>
+      </div>
+      <table class="sheet">
+        <thead><tr><th scope="col">Plugin</th><th scope="col">Bands</th><th scope="col">Crossover</th><th scope="col">Oversampling</th><th scope="col">Clip curves</th><th scope="col">Metering</th><th scope="col">Price</th></tr></thead>
+        <tbody>
+          <tr class="live" data-plugin-row="wireclip">
+            <td class="name"><a class="open" href="wireclip.html">Wireclip</a><small>Multiband clipper · v0.1.0</small></td>
+            <td class="mono" data-k="Bands">1–4</td>
+            <td data-k="Crossover">Linear phase</td>
+            <td class="mono" data-k="Oversampling">32x live · 256x render</td>
+            <td data-k="Clip curves">6 per band, plus a master clipper</td>
+            <td data-k="Metering">Peak · RMS · LUFS · true peak</td>
+            <td class="price" data-k="Price">$0</td>
+          </tr>
+          <tr class="next">
+            <td class="name">Next plugin<small>In development</small></td>
+            <td data-k="Bands">—</td><td data-k="Crossover">—</td><td data-k="Oversampling">—</td><td data-k="Clip curves">—</td><td data-k="Metering">—</td>
+            <td class="price mono" data-k="Price">$0</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="hub" id="hub" aria-labelledby="hub-title">
       <div>
         <h2 id="hub-title">Bentwire Hub</h2>
-        <p>One app for every Bentwire plugin.</p>
-        <ul class="points">
-          <li><b>Install, update and uninstall</b> any plugin in one click, or update everything at once.</li>
-          <li><b>Your VST3 folder.</b> Plugins go to the standard VST3 folder unless you pick another one.</li>
-          <li><b>Checked downloads.</b> Every installer is verified against its published fingerprint before it runs.</li>
-        </ul>
+        <p>One small app installs, updates and removes every Bentwire plugin.</p>
         <a class="btn primary" href="https://github.com/bentwire-audio/bentwire-audio.github.io/releases/download/hub-v0.1.0/BentwireHub-0.1.0-Windows-Setup.exe">Download Bentwire Hub</a>
       </div>
+      <ul class="rules">
+        <li><b>One click</b><span>Install, update or uninstall any plugin, or update everything at once.</span></li>
+        <li><b>Your VST3 folder</b><span>Plugins go to the standard VST3 folder unless you pick another one.</span></li>
+        <li><b>Checked downloads</b><span>Every installer is verified against its published SHA-256 fingerprint before it runs.</span></li>
+      </ul>
     </section>
 
     <section class="note" aria-labelledby="note-title">
@@ -76,8 +100,9 @@
   </main>
 
   <footer>
-    <span>© Bentwire Audio</span>
+    <span>© Bentwire</span>
     <span><a href="ai-disclosure.html">AI Disclosure</a> · Built with JUCE</span>
   </footer>
+  <script src="site.js?v=3" defer></script>
 </body>
 </html>

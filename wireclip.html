@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wireclip · Free multiband clipper · Bentwire</title>
+  <meta name="description" content="Wireclip is a free multiband clipper: 1–4 linear-phase bands, six clip curves, a master clipper and ceiling, up to 256x oversampling and LUFS metering.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="expect" href="#shot" blocking="render">
+  <script>addEventListener("pagereveal", (e) => { if (e.viewTransition) document.documentElement.classList.add("vt-in"); });</script>
+</head>
+<body>
+  <header class="bar">
+    <a class="logo" href="./" aria-label="Bentwire home">BENTWIRE</a>
+    <nav aria-label="Main">
+      <a href="./#plugins" aria-current="page">Plugins</a>
+      <a href="./#hub">Hub</a>
+      <a href="manual/wireclip.html">Manual</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="p-head">
+      <div>
+        <h1 style="view-transition-name: wireclip-title">Wireclip</h1>
+        <p class="tag">Multiband clipper for loudness and punch without audible damage.</p>
+        <p class="meta"><b>v0.1.0</b> · VST3 · Windows 10 and 11, 64-bit · $0</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/bentwire-audio/bentwire-audio.github.io/releases/download/wireclip-v0.1.0/Wireclip-0.1.0-Windows-Setup.exe">Download Wireclip</a>
+        <a class="btn" href="./#hub">Get it with Hub</a>
+      </div>
+    </div>
+
+    <figure class="p-shot" id="shot">
+      <img style="view-transition-name: wireclip-shot" src="img/wireclip.png" alt="Wireclip with three bands: the clipping waveform and crossover spectrum on top, level meters on the right, a row of curve and knob controls for each band, and the master section." width="1200" height="720">
+      <figcaption>Wireclip v0.1.0 with three bands. Audio in the screenshot is a demo signal.</figcaption>
+    </figure>
+
+    <section class="p-sec" aria-labelledby="feat-title">
+      <h2 id="feat-title">Features</h2>
+      <dl class="feats">
+        <div><dt>1–4 bands</dt><dd>Linear-phase crossovers that add back up to the original when nothing is clipped, so splitting costs no tone.</dd></div>
+        <div><dt>Six clip curves</dt><dd>Hard, Smooth, Tube, Tape, Silicon and Germanium, chosen per band, from a clean cut to warm asymmetric saturation.</dd></div>
+        <div><dt>Master clipper and ceiling</dt><dd>A final smooth clipper on the summed bands, measured against a ceiling you set.</dd></div>
+        <div><dt>Up to 256x oversampling</dt><dd>Up to 32x while playing and up to 256x when your DAW renders, to keep aliasing down.</dd></div>
+        <div><dt>See what's clipped</dt><dd>A waveform of input, output and what was removed, summed or per band, with the amount clipped on each peak.</dd></div>
+        <div><dt>Loudness metering</dt><dd>Peak, RMS and LUFS meters with true peak, loudness range and streaming targets.</dd></div>
+        <div><dt>Delta listening</dt><dd>Hear only what the clipper removes, for the whole plugin or one band, plus solo and mute per band.</dd></div>
+        <div><dt>Presets and A/B</dt><dd>Factory presets for master, drum and bass buses, your own presets, and two compare slots.</dd></div>
+      </dl>
+    </section>
+
+    <section class="p-sec" aria-labelledby="ctl-title">
+      <h2 id="ctl-title">Every control</h2>
+
+      <div class="ctl-group">
+        <h3>Master</h3>
+        <table class="ctl">
+          <thead><tr><th scope="col">Control</th><th scope="col">Range · default</th><th scope="col">What it does</th><th scope="col"><span class="sr">Manual</span></th></tr></thead>
+          <tbody>
+            <tr><td>In</td><td class="r">−24 to +24 dB · 0</td><td>Gain into the whole plugin.</td><td class="m"><a href="manual/wireclip.html#in">Manual</a></td></tr>
+            <tr><td>Ceiling</td><td class="r">−12 to 0 dB · −0.1</td><td>The level every clipper stops at.</td><td class="m"><a href="manual/wireclip.html#ceiling">Manual</a></td></tr>
+            <tr><td>Out</td><td class="r">−24 to +24 dB · 0</td><td>Gain after the clippers.</td><td class="m"><a href="manual/wireclip.html#out">Manual</a></td></tr>
+            <tr><td>Thresh</td><td class="r">−24 to 0 dB · −3</td><td>Where the master clipper starts to bend.</td><td class="m"><a href="manual/wireclip.html#master-thresh">Manual</a></td></tr>
+            <tr><td>Soften</td><td class="r">0–100% · 25%</td><td>Hard master clip at 0%, softer above.</td><td class="m"><a href="manual/wireclip.html#master-soften">Manual</a></td></tr>
+            <tr><td>Mix</td><td class="r">0–100% · 100%</td><td>Blends the clipped and dry signals.</td><td class="m"><a href="manual/wireclip.html#mix">Manual</a></td></tr>
+            <tr><td>Link in/out</td><td class="r w">On / off · on</td><td>Turns Out down as you push In.</td><td class="m"><a href="manual/wireclip.html#link">Manual</a></td></tr>
+            <tr><td>Delta</td><td class="r w">On / off · off</td><td>Hear only what the whole clipper removes.</td><td class="m"><a href="manual/wireclip.html#delta">Manual</a></td></tr>
+            <tr><td>Bypass</td><td class="r w">On / off · off</td><td>Passes audio through untouched, in time.</td><td class="m"><a href="manual/wireclip.html#bypass">Manual</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ctl-group">
+        <h3>Each band</h3>
+        <table class="ctl">
+          <thead><tr><th scope="col">Control</th><th scope="col">Range · default</th><th scope="col">What it does</th><th scope="col"><span class="sr">Manual</span></th></tr></thead>
+          <tbody>
+            <tr><td>Curve</td><td class="r w">6 curves · Low Tape, Mid Smooth, High Hard</td><td>The shape the band clips with.</td><td class="m"><a href="manual/wireclip.html#curve">Manual</a></td></tr>
+            <tr><td>Drive</td><td class="r">0 to +24 dB · 0</td><td>Gain into this band's clipper only.</td><td class="m"><a href="manual/wireclip.html#drive">Manual</a></td></tr>
+            <tr><td>Thresh</td><td class="r">−24 to 0 dB · −6</td><td>Where the band's curve starts to bend.</td><td class="m"><a href="manual/wireclip.html#thresh">Manual</a></td></tr>
+            <tr><td>Soften</td><td class="r">0–100% · 60 / 30 / 0%</td><td>Hard clip at 0%, the full curve at 100%.</td><td class="m"><a href="manual/wireclip.html#soften">Manual</a></td></tr>
+            <tr><td>S (solo)</td><td class="r w">On / off · off</td><td>Hear only this band.</td><td class="m"><a href="manual/wireclip.html#solo">Manual</a></td></tr>
+            <tr><td>M (mute)</td><td class="r w">On / off · off</td><td>Silence this band.</td><td class="m"><a href="manual/wireclip.html#mute">Manual</a></td></tr>
+            <tr><td>Δ (band delta)</td><td class="r w">On / off · off</td><td>Hear only what this band's clipper removes.</td><td class="m"><a href="manual/wireclip.html#band-delta">Manual</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ctl-group">
+        <h3>Bands and oversampling</h3>
+        <table class="ctl">
+          <thead><tr><th scope="col">Control</th><th scope="col">Range · default</th><th scope="col">What it does</th><th scope="col"><span class="sr">Manual</span></th></tr></thead>
+          <tbody>
+            <tr><td>Bands</td><td class="r">1–4 · 3</td><td>How many bands the audio is split into.</td><td class="m"><a href="manual/wireclip.html#bands">Manual</a></td></tr>
+            <tr><td>Crossovers</td><td class="r">20 Hz–20 kHz · 120 Hz, 2.5 kHz, 8 kHz</td><td>Where the bands split. Drag them on the spectrum.</td><td class="m"><a href="manual/wireclip.html#crossovers">Manual</a></td></tr>
+            <tr><td>Oversampling, playing</td><td class="r">2x–32x · 8x</td><td>Quality while you play back.</td><td class="m"><a href="manual/wireclip.html#oversampling">Manual</a></td></tr>
+            <tr><td>Oversampling, rendering</td><td class="r">2x–256x · 32x</td><td>Quality when your DAW bounces.</td><td class="m"><a href="manual/wireclip.html#oversampling">Manual</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ctl-group">
+        <h3>Display, meters and presets</h3>
+        <table class="ctl">
+          <thead><tr><th scope="col">Control</th><th scope="col">Options</th><th scope="col">What it does</th><th scope="col"><span class="sr">Manual</span></th></tr></thead>
+          <tbody>
+            <tr><td>Waveform view</td><td class="r w">Summed · Per band</td><td>One waveform, or a lane per band.</td><td class="m"><a href="manual/wireclip.html#waveform">Manual</a></td></tr>
+            <tr><td>Meter mode</td><td class="r w">Peak · RMS · LUFS</td><td>What the meter panel measures.</td><td class="m"><a href="manual/wireclip.html#meters">Manual</a></td></tr>
+            <tr><td>Loudness target</td><td class="r">−9, −14, −16, −23 LUFS or custom</td><td>The amber line on the LUFS meters.</td><td class="m"><a href="manual/wireclip.html#target">Manual</a></td></tr>
+            <tr><td>Presets</td><td class="r w">Factory · User</td><td>Load, save, rename and delete settings.</td><td class="m"><a href="manual/wireclip.html#presets">Manual</a></td></tr>
+            <tr><td>A/B compare</td><td class="r w">A · B · Copy</td><td>Two slots to compare settings.</td><td class="m"><a href="manual/wireclip.html#ab">Manual</a></td></tr>
+            <tr><td>Settings</td><td class="r w">Gear icon</td><td>Window size, waveform, peak hold, meter range, tooltips.</td><td class="m"><a href="manual/wireclip.html#settings">Manual</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="p-cta">
+      <h2>Wireclip is free. <em>Keep it on your mix bus.</em></h2>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/bentwire-audio/bentwire-audio.github.io/releases/download/wireclip-v0.1.0/Wireclip-0.1.0-Windows-Setup.exe">Download Wireclip</a>
+        <a class="btn" href="manual/wireclip.html">Read the manual</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>© Bentwire</span>
+    <span><a href="ai-disclosure.html">AI Disclosure</a> · Built with JUCE</span>
+  </footer>
+</body>
+</html>

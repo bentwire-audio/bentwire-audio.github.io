@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wireclip manual · Bentwire</title>
+  <meta name="description" content="How every control in Wireclip works: master section, bands, curves, crossovers, oversampling, meters, presets and settings.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="logo" href="../" aria-label="Bentwire home">BENTWIRE</a>
+    <nav aria-label="Main">
+      <a href="../#plugins">Plugins</a>
+      <a href="../#hub">Hub</a>
+      <a href="wireclip.html" aria-current="page">Manual</a>
+    </nav>
+  </header>
+
+  <div class="man">
+    <nav class="toc" aria-label="Manuals">
+      <p class="toc-title">Manuals</p>
+      <details class="toc-plugin" open>
+        <summary aria-current="page">Wireclip <span>Multiband clipper</span></summary>
+        <div class="toc-list">
+      <p>Start</p>
+      <a href="#signal-flow">How the signal flows</a>
+      <a href="#knobs">Using knobs</a>
+      <p>Master</p>
+      <a href="#in">In</a><a href="#ceiling">Ceiling</a><a href="#out">Out</a><a href="#master-thresh">Thresh</a><a href="#master-soften">Soften</a><a href="#mix">Mix</a><a href="#link">Link in/out</a><a href="#delta">Delta</a><a href="#bypass">Bypass</a>
+      <p>Each band</p>
+      <a href="#curve">Curve</a><a href="#drive">Drive</a><a href="#thresh">Thresh</a><a href="#soften">Soften</a><a href="#solo">Solo</a><a href="#mute">Mute</a><a href="#band-delta">Band delta</a>
+      <p>Bands and quality</p>
+      <a href="#bands">Bands</a><a href="#crossovers">Crossovers</a><a href="#oversampling">Oversampling</a><a href="#latency">Latency</a>
+      <p>Display and meters</p>
+      <a href="#waveform">Waveform</a><a href="#meters">Meters</a><a href="#target">Loudness target</a>
+      <p>Workflow</p>
+      <a href="#presets">Presets</a><a href="#ab">A/B compare</a><a href="#settings">Settings</a>
+            </div>
+      </details>
+      <p class="toc-soon">More plugins appear here as they're released.</p>
+    </nav>
+
+    <main class="man-body">
+      <h1>Wireclip manual</h1>
+      <p>Version 0.1.0. Every control in Wireclip, what it does and how it interacts with the others.</p>
+
+      <h2 id="signal-flow">How the signal flows</h2>
+      <p>Audio passes through Wireclip in this order:</p>
+      <ol>
+        <li><b>In</b> sets the level going in.</li>
+        <li>The <b>crossovers</b> split the audio into 1–4 bands.</li>
+        <li>Each band gets its own <b>Drive</b>, then its own clipper (<b>Curve</b>, <b>Thresh</b>, <b>Soften</b>).</li>
+        <li>The bands are added back together, honouring <b>Solo</b> and <b>Mute</b>.</li>
+        <li>The <b>master clipper</b> (Thresh, Soften) catches what's left, against the <b>Ceiling</b>.</li>
+        <li><b>Out</b> and <b>Mix</b> set the final level and blend.</li>
+      </ol>
+      <p>All clipping runs oversampled, at the rate set in <a href="#oversampling">Oversampling</a>.</p>
+
+      <h3 id="knobs">Using knobs</h3>
+      <ul>
+        <li>Drag up or down to turn a knob. Hold <b>Shift</b> while dragging for fine control.</li>
+        <li><b>Double-click</b> a knob to reset it to its default.</li>
+        <li><b>Right-click</b> a knob to reset it, type an exact value, or copy and paste a value between knobs.</li>
+      </ul>
+
+      <h2 id="master">Master</h2>
+      <p>The box on the right of the control area. It works on the whole signal.</p>
+
+      <h3 id="in">In</h3>
+      <p class="spec">−24 to +24 dB · default 0 dB</p>
+      <p>Gain applied before anything else. Turning In up pushes the whole mix harder into every clipper, which is the main way to get more loudness out of Wireclip. With <a href="#link">Link in/out</a> on, Out drops by the same amount so you can hear the change in tone without it simply getting louder.</p>
+
+      <h3 id="ceiling">Ceiling</h3>
+      <p class="spec">−12 to 0 dB · default −0.1 dB</p>
+      <p>The level every clipper in Wireclip stops at. Each band's clipper and the master clipper are measured against it, so the clipped signal never goes past the ceiling.</p>
+      <p class="tip"><b>Out</b> and <b>Mix</b> come after the clippers. Raising Out above 0 dB, or blending in dry signal with Mix below 100%, can put peaks above the ceiling.</p>
+
+      <h3 id="out">Out</h3>
+      <p class="spec">−24 to +24 dB · default 0 dB</p>
+      <p>Gain after the clippers. Use it to match levels when comparing with Bypass. With Link in/out on, Out is lowered automatically by the amount In is raised, on top of the value you set here.</p>
+
+      <h3 id="master-thresh">Thresh (master)</h3>
+      <p class="spec">−24 to 0 dB · default −3 dB</p>
+      <p>Where the master clipper starts to bend, measured below the ceiling. The master clipper uses a smooth curve on the summed bands. Lower values start the bend earlier for a rounder, more saturated sound.</p>
+      <p class="tip">Thresh only shapes the curve when Soften is above 0%. At 0%, the master clipper is a hard clip at the ceiling.</p>
+
+      <h3 id="master-soften">Soften (master)</h3>
+      <p class="spec">0–100% · default 25%</p>
+      <p>Blends between a hard clip at the ceiling (0%) and the full smooth curve starting at Thresh (100%). Higher values sound softer and add more gentle saturation.</p>
+
+      <h3 id="mix">Mix</h3>
+      <p class="spec">0–100% · default 100%</p>
+      <p>Blends the clipped signal with the dry input. The dry signal is delayed to line up exactly with the clipped one, so mixing causes no phasing. Below 100%, the dry peaks come back, so the output can go above the ceiling.</p>
+
+      <h3 id="link">Link in/out</h3>
+      <p class="spec">On or off · default on</p>
+      <p>When on, Out is turned down by as much as you turn In up. Push into the clipper and judge the sound at the same perceived level instead of being fooled by it getting louder.</p>
+
+      <h3 id="delta">Delta</h3>
+      <p class="spec">On or off · default off</p>
+      <p>Plays only what the whole clipper removes: the input (after In) minus the clipped signal. A banner on the waveform reminds you it's on. Use it to check you're only shaving peaks, not pulling out tone you want to keep.</p>
+
+      <h3 id="bypass">Bypass</h3>
+      <p class="spec">Power button, top right · default off</p>
+      <p>Passes the dry signal through untouched. The latency stays the same when bypassed, so switching never knocks the track out of time.</p>
+
+      <h2 id="band">Each band</h2>
+      <p>Each band has a row with its colour, name and frequency range, a set of curve buttons, three knobs and three switches. Bands are coloured low to high: amber, teal, blue, pink.</p>
+
+      <h3 id="curve">Curve</h3>
+      <p class="spec">Hard, Smooth, Tube, Tape, Silicon, Germanium · defaults Low Tape, Mid Smooth, High Hard, Band 4 Smooth</p>
+      <p>The shape the band clips with. Every curve stays under the ceiling.</p>
+      <ul>
+        <li><b>Hard</b>: a straight cut at the ceiling. The cleanest on short peaks. Thresh and Soften have no effect on it.</li>
+        <li><b>Smooth</b>: a soft knee that starts at Thresh and eases into the ceiling.</li>
+        <li><b>Tube</b>: asymmetric, so the two halves of the wave bend at different points. Adds even harmonics for warmth.</li>
+        <li><b>Tape</b>: gentle compression that starts well below the ceiling. Glues low end and sustained sounds.</li>
+        <li><b>Silicon</b>: a sharp, diode-like knee close to the ceiling.</li>
+        <li><b>Germanium</b>: an early, soft, asymmetric diode knee. The most coloured curve.</li>
+      </ul>
+      <p>Tube and Germanium shift a band's average level because they are asymmetric; Wireclip removes that offset automatically.</p>
+
+      <h3 id="drive">Drive</h3>
+      <p class="spec">0 to +24 dB · default 0 dB</p>
+      <p>Gain into this band's clipper only. Use it to clip one part of the spectrum harder, for example driving the low band to tame a kick without touching the vocal.</p>
+
+      <h3 id="thresh">Thresh (band)</h3>
+      <p class="spec">−24 to 0 dB · default −6 dB</p>
+      <p>Where this band's curve starts to bend, below the ceiling. Lower values start the curve earlier.</p>
+      <p class="tip">Thresh has no effect when the curve is Hard, or when Soften is at 0%. In both cases the band hard-clips at the ceiling.</p>
+
+      <h3 id="soften">Soften (band)</h3>
+      <p class="spec">0–100% · defaults Low 60%, Mid 30%, High 0%, Band 4 10%</p>
+      <p>Blends between a hard clip at the ceiling (0%) and the full shape of the band's curve (100%). It has no effect on the Hard curve.</p>
+
+      <h3 id="solo">Solo (S)</h3>
+      <p class="spec">On or off · default off</p>
+      <p>Hear only this band. Solo several bands to hear them together. While any band is soloed, the others are silent.</p>
+
+      <h3 id="mute">Mute (M)</h3>
+      <p class="spec">On or off · default off</p>
+      <p>Silences this band. Ignored while another band is soloed.</p>
+
+      <h3 id="band-delta">Band delta (Δ)</h3>
+      <p class="spec">On or off · default off</p>
+      <p>The band plays only what its own clipper removes, instead of its clipped signal. Combine it with Solo to hear exactly what one band is losing.</p>
+
+      <h2 id="quality">Bands and quality</h2>
+
+      <h3 id="bands">Bands</h3>
+      <p class="spec">1–4 · default 3 · top bar</p>
+      <p>How many bands the audio is split into. With 1 band Wireclip is a single, full-range clipper. The control rows and waveform resize to fit.</p>
+
+      <h3 id="crossovers">Crossovers</h3>
+      <p class="spec">20 Hz–20 kHz · defaults 120 Hz, 2.5 kHz, 8 kHz</p>
+      <p>Where the bands split. Drag the handles in the spectrum strip under the waveform; each stays clear of its neighbours. The crossovers are linear phase, so when nothing is clipping the bands add back up to the original exactly, with no phase shift between them.</p>
+
+      <h3 id="oversampling">Oversampling</h3>
+      <p class="spec">While playing 2x–32x, default 8x · When rendering 2x–256x, default 32x · status bar, bottom left</p>
+      <p>Clipping creates new high frequencies that can fold back down as harsh aliasing. Oversampling runs the clippers at a higher rate to prevent it. Higher settings are cleaner and use more CPU.</p>
+      <p><b>While playing</b> is used for real-time playback. <b>When rendering</b> is used when your DAW bounces offline, where CPU isn't a limit, so it can go up to 256x.</p>
+
+      <h3 id="latency">Latency</h3>
+      <p>The linear-phase crossovers and oversampling filters delay the audio. The status bar shows the delay in milliseconds and Wireclip reports it to your DAW, which compensates so everything stays in time.</p>
+
+      <h2 id="display">Display and meters</h2>
+
+      <h3 id="waveform">Waveform</h3>
+      <p class="spec">Summed or Per band · top bar</p>
+      <p>The large display scrolls the last few seconds of audio. <b>Summed</b> shows the input in grey, the output in teal and what was clipped in red, with the amount removed labelled on the biggest peaks and the master threshold as an amber line. <b>Per band</b> gives each band its own lane in its colour.</p>
+      <p>The strip underneath is the input spectrum, shaded by band, with the crossover handles.</p>
+
+      <h3 id="meters">Meters</h3>
+      <p class="spec">Peak, RMS or LUFS · right side</p>
+      <ul>
+        <li><b>Peak</b>: input L/R, gain reduction (GR, how much the clippers are taking off right now) and output L/R. <b>Max clipped</b> and <b>Max peak</b> hold the largest values so far; click them to reset.</li>
+        <li><b>RMS</b>: average input and output level, with <b>Max RMS</b> and <b>Crest</b> (the gap between peak and average, which clipping shrinks).</li>
+        <li><b>LUFS</b>: momentary (M) and short-term (S) loudness, <b>Integrated</b> loudness, loudness range (<b>LRA</b>) and <b>True peak</b>, measured to the EBU R128 / ITU-R BS.1770 standard. <b>Reset</b> starts a new measurement.</li>
+      </ul>
+      <p>The status bar also shows the output true peak in dBTP.</p>
+
+      <h3 id="target">Loudness target</h3>
+      <p class="spec">−9, −14, −16, −23 LUFS or custom (−40 to 0) · LUFS meter mode</p>
+      <p>Draws an amber line on the LUFS meters so you can see how close you are. −9 suits loud club and EDM masters, −14 Spotify and YouTube, −16 Apple Music and −23 broadcast. Choose Custom to type your own.</p>
+
+      <h2 id="workflow">Workflow</h2>
+
+      <h3 id="presets">Presets</h3>
+      <p class="spec">Top bar</p>
+      <p>Click the preset name to open the browser. Search by name, pick a factory preset (Master bus, Drum bus and Bass groups) or one of your own. The arrows either side step through every preset.</p>
+      <p><b>Save</b> stores your changes to your own preset, <b>Save as</b> makes a copy, <b>Rename</b> renames it and <b>Delete</b> moves it to the Recycle Bin. Factory presets can't be overwritten, renamed or deleted. Your presets live in your user presets folder; open it from <a href="#settings">Settings</a>.</p>
+
+      <h3 id="ab">A/B compare</h3>
+      <p class="spec">Top bar</p>
+      <p>Wireclip keeps two complete sets of settings, A and B. Click A or B to switch. <b>Copy A → B</b> (or B → A) copies the slot you're in to the other, so you can try a change and compare it with where you started.</p>
+
+      <h3 id="settings">Settings</h3>
+      <p class="spec">Gear icon, top right</p>
+      <ul>
+        <li><b>Window size</b>: 75%, 100%, 125% or 150%.</li>
+        <li><b>Waveform speed</b>: Slow (16 seconds across the display), Normal (8) or Fast (4).</li>
+        <li><b>Waveform display</b>: Full wave (mirrored) or Half wave.</li>
+        <li><b>Peak hold</b>: Off, 3 seconds or Infinite, for the meter hold lines.</li>
+        <li><b>Meter range</b>: show the meters down to −48 or −60 dB.</li>
+        <li><b>Show tooltips</b>: hover hints on every control.</li>
+        <li><b>Open user presets folder</b>, <b>Check for updates</b> and <b>About Wireclip</b>.</li>
+      </ul>
+    </main>
+  </div>
+
+  <footer>
+    <span>© Bentwire</span>
+    <span><a href="../ai-disclosure.html">AI Disclosure</a> · Built with JUCE</span>
+  </footer>
+</body>
+</html>
