@@ -60,4 +60,12 @@ h3 span { font-size: 13px; font-weight: 400; color: var(--text-2); margin-left: 
 .note p { color: var(--text-2); margin: 0; max-width: 720px; }
 .note b { color: var(--text); }
 
+footer a { color: var(--text-2); }
+footer a:hover { color: var(--text); }
+.doc { max-width: 760px; padding-top: 64px; border-bottom: 0; }
+.doc h1 { font-size: 32px; }
+.doc > p { color: #c8cdd4; }
+.doc .points { gap: 16px; }
+.doc .points li { padding: 0; background: none; border: 0; border-radius: 0; }
+.doc .points li b { display: inline; }
 footer { max-width: 1080px; margin: 0 auto; padding: 28px 20px 40px; display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--text-2); }
