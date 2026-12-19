@@ -57,7 +57,7 @@
 
     <main class="man-body">
       <h1>Wirelimit manual</h1>
-      <p>Version 0.1.1. Every control in Wirelimit, what it does and how it interacts with the others.</p>
+      <p>Version 0.1.2. Every control in Wirelimit, what it does and how it interacts with the others.</p>
 
       <h2 id="signal-flow">How the signal flows</h2>
       <p>Audio passes through Wirelimit in this order:</p>
@@ -222,7 +222,7 @@
         <li><b>Peak</b>: input L/R, gain reduction (GR) and output L/R. In multiband, one input and one output bar, plus a gain-reduction bar for each band in its colour. <b>Max GR</b> and <b>Max peak</b> hold the largest values so far; click them to reset.</li>
         <li><b>RMS</b>: average input and output level, with <b>Max GR</b> and <b>PLR</b>.</li>
       </ul>
-      <p>The status bar also shows the output true peak in dBTP.</p>
+      <p>The status bar also shows the output true peak in dBTP. To save CPU, the true peak meter only runs while the plugin window is open, so the highest true peak counts the time it was open; the loudness meter always runs.</p>
 
       <h3 id="learn">Loudness target and Learn</h3>
       <p class="spec">−9, −14, −16, −23 LUFS or custom (−40 to 0) · LUFS meter mode</p>

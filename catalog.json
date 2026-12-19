@@ -11,10 +11,20 @@
       "name": "Wireclip",
       "type": "Multiband clipper",
       "description": "1–4 band clipping with 6 curves, up to 256x oversampling and LUFS metering.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "status": "available",
       "appId": "{6B1E4D2A-7C3F-4E8B-9A51-2F0D8C6E4B17}",
       "notes": [
+        {
+          "version": "0.1.2",
+          "items": [
+            "Uses far less CPU: one oversampling pass, a faster crossover, and no work on silence",
+            "The plugin window redraws far less",
+            "Opens with 1 band and 4x oversampling while playing (rendering stays 32x)",
+            "Lower latency and a cleaner signal path",
+            "The true peak meter runs while the window is open"
+          ]
+        },
         {
           "version": "0.1.1",
           "items": [
@@ -31,9 +41,9 @@
           ]
         }
       ],
-      "sha256": "7ef749ccbbc2032f234a1643d8a699abe4b683747e060b1762d62b8e52c6b963",
-      "size": 5538603,
-      "url": "https://github.com/bentwire-audio/bentwire-audio.github.io/releases/download/wireclip-v0.1.1/Wireclip-0.1.1-Windows-Setup.exe",
+      "sha256": "54f8ad5fcb9d0c186bf6b2d1cd4ba4c24d1af6ad7f36461409d580fd362ef7f0",
+      "size": 5534828,
+      "url": "https://github.com/bentwire-audio/bentwire-audio.github.io/releases/download/wireclip-v0.1.2/Wireclip-0.1.2-Windows-Setup.exe",
       "screenshot": "https://bentwire-audio.github.io/img/wireclip.png"
     },
     {
@@ -41,10 +51,19 @@
       "name": "Wirelimit",
       "type": "Limiter",
       "description": "1–4 band lookahead limiting with 7 styles, true peak, up to 256x oversampling and LUFS metering.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "status": "available",
       "appId": "{9F587B72-04E4-43AD-9F92-15A9C3F745B7}",
       "notes": [
+        {
+          "version": "0.1.2",
+          "items": [
+            "Uses far less CPU: one oversampling pass, a faster crossover and limiter, and no work on silence",
+            "The plugin window redraws far less",
+            "Lower latency and a cleaner signal path",
+            "The true peak meter runs while the window is open"
+          ]
+        },
         {
           "version": "0.1.1",
           "items": [
@@ -63,9 +82,9 @@
           ]
         }
       ],
-      "sha256": "81e5def9b804d6a662884359bdb11c3cff44abcd1043ca28acfcfaad69f77a9d",
-      "size": 4830901,
-      "url": "https://github.com/bentwire-audio/bentwire-audio.github.io/releases/download/wirelimit-v0.1.1/Wirelimit-0.1.1-Windows-Setup.exe",
+      "sha256": "5a161aff1d5f205f2c1c85d499c3d75ff083edbd7c3094053d63ad13766ef679",
+      "size": 4828317,
+      "url": "https://github.com/bentwire-audio/bentwire-audio.github.io/releases/download/wirelimit-v0.1.2/Wirelimit-0.1.2-Windows-Setup.exe",
       "screenshot": "https://bentwire-audio.github.io/img/wirelimit.png"
     }
   ]

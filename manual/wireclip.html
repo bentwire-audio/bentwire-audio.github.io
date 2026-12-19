@@ -55,7 +55,7 @@
 
     <main class="man-body">
       <h1>Wireclip manual</h1>
-      <p>Version 0.1.1. Every control in Wireclip, what it does and how it interacts with the others.</p>
+      <p>Version 0.1.2. Every control in Wireclip, what it does and how it interacts with the others.</p>
 
       <h2 id="signal-flow">How the signal flows</h2>
       <p>Audio passes through Wireclip in this order:</p>
@@ -161,7 +161,7 @@
       <h2 id="quality">Bands and quality</h2>
 
       <h3 id="bands">Bands</h3>
-      <p class="spec">1–4 · default 3 · top bar</p>
+      <p class="spec">1–4 · default 1 · top bar</p>
       <p>How many bands the audio is split into. With 1 band Wireclip is a single, full-range clipper. The control rows and waveform resize to fit.</p>
 
       <h3 id="crossovers">Crossovers</h3>
@@ -169,7 +169,7 @@
       <p>Where the bands split. Drag the handles in the spectrum strip under the waveform; each stays clear of its neighbours. The crossovers are linear phase, so when nothing is clipping the bands add back up to the original exactly, with no phase shift between them.</p>
 
       <h3 id="oversampling">Oversampling</h3>
-      <p class="spec">While playing 2x–32x, default 8x · When rendering 2x–256x, default 32x · status bar, bottom left</p>
+      <p class="spec">While playing 2x–32x, default 4x · When rendering 2x–256x, default 32x · status bar, bottom left</p>
       <p>Clipping creates new high frequencies that can fold back down as harsh aliasing. Oversampling runs the clippers at a higher rate to prevent it. Higher settings are cleaner and use more CPU.</p>
       <p><b>While playing</b> is used for real-time playback. <b>When rendering</b> is used when your DAW bounces offline, where CPU isn't a limit, so it can go up to 256x.</p>
 
@@ -190,7 +190,7 @@
         <li><b>RMS</b>: average input and output level, with <b>Max RMS</b> and <b>Crest</b> (the gap between peak and average, which clipping shrinks).</li>
         <li><b>LUFS</b>: momentary (M) and short-term (S) loudness, <b>Integrated</b> loudness, loudness range (<b>LRA</b>) and <b>True peak</b>, measured to the EBU R128 / ITU-R BS.1770 standard. <b>Reset</b> starts a new measurement.</li>
       </ul>
-      <p>The status bar also shows the output true peak in dBTP.</p>
+      <p>The status bar also shows the output true peak in dBTP. To save CPU, the true peak meter only runs while the plugin window is open; the loudness meter always runs.</p>
 
       <h3 id="target">Loudness target</h3>
       <p class="spec">−9, −14, −16, −23 LUFS or custom (−40 to 0) · LUFS meter mode</p>
