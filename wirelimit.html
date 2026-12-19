@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wirelimit · Free limiter · Bentwire</title>
+  <meta name="description" content="Wirelimit is a free lookahead limiter made to sit after Wireclip: 1–4 bands, seven styles, a true-peak ceiling, up to 256x oversampling, Learn to a loudness target, and a low-latency mode.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="expect" href="#shot" blocking="render">
+  <script>addEventListener("pagereveal", (e) => { if (e.viewTransition) document.documentElement.classList.add("vt-in"); });</script>
+</head>
+<body class="p-wirelimit">
+  <header class="bar">
+    <a class="logo" href="./" aria-label="Bentwire home">BENTWIRE</a>
+    <nav aria-label="Main">
+      <a href="./#plugins" aria-current="page">Plugins</a>
+      <a href="./#hub">Hub</a>
+      <a href="manual/wirelimit.html">Manual</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="p-head">
+      <div>
+        <h1 style="view-transition-name: wirelimit-title">Wirelimit</h1>
+        <p class="tag">Lookahead limiter, made to finish what Wireclip starts.</p>
+        <p class="meta"><b>v0.1.0</b> · VST3 · Windows 10 and 11, 64-bit · $0</p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/bentwire-audio/bentwire-audio.github.io/releases/download/wirelimit-v0.1.0/Wirelimit-0.1.0-Windows-Setup.exe">Download Wirelimit</a>
+        <a class="btn" href="./#hub">Get it with Hub</a>
+      </div>
+    </div>
+
+    <figure class="p-shot" id="shot">
+      <img style="view-transition-name: wirelimit-shot" src="img/wirelimit.png" alt="Wirelimit with one band: the waveform with fast and slow gain-reduction lines and the ceiling line on top, the spectrum strip, loudness meters on the right, the seven style buttons, the band row, and the Output section." width="1200" height="720">
+      <figcaption>Wirelimit v0.1.0 with one band. Audio in the screenshot is a demo signal.</figcaption>
+    </figure>
+
+    <section class="p-sec" aria-labelledby="feat-title">
+      <h2 id="feat-title">Features</h2>
+      <dl class="feats">
+        <div><dt>Seven styles</dt><dd>Transparent, Punchy, Loud, Allround, Glue, Clean and Warm, each with its own timing. Fine-tune Attack and Release afterwards.</dd></div>
+        <div><dt>True-peak ceiling</dt><dd>The ceiling is measured between samples, not just on them, so peaks that only appear between samples stay under it too. On by default.</dd></div>
+        <div><dt>1–4 bands</dt><dd>Linear-phase crossovers. Each band limits on its own, with its own Amount, Attack and Release offsets, before a final full-range stage.</dd></div>
+        <div><dt>Two-stage display</dt><dd>See the fast transient stage and the slow release stage as separate gain-reduction lines, summed or per band.</dd></div>
+        <div><dt>Learn</dt><dd>Play the loudest part and Wirelimit sets Input so it lands on the loudness target you pick.</dd></div>
+        <div><dt>Low latency mode</dt><dd>Under 1 ms for tracking and mixing (0.5 ms at 48 kHz), with multiband and the true-peak ceiling kept.</dd></div>
+        <div><dt>Mid-Side and sidechain</dt><dd>Limit Mid and Side separately, or let the DAW's sidechain input drive the limiting. A detector high-pass keeps bass from pumping the rest.</dd></div>
+        <div><dt>Up to 256x oversampling</dt><dd>Up to 32x while playing and up to 256x when your DAW renders.</dd></div>
+        <div><dt>Unity gain and Delta</dt><dd>Compare at equal level as you push Input, and hear only what the limiter removes, for the whole signal or one band.</dd></div>
+        <div><dt>Dither and metering</dt><dd>16 or 24-bit dither with noise shaping. Peak, RMS and LUFS meters with true peak, PLR and max gain reduction.</dd></div>
+      </dl>
+    </section>
+
+    <section class="p-sec" aria-labelledby="ctl-title">
+      <h2 id="ctl-title">Every control</h2>
+
+      <div class="ctl-group">
+        <h3>Output</h3>
+        <table class="ctl">
+          <thead><tr><th scope="col">Control</th><th scope="col">Range · default</th><th scope="col">What it does</th><th scope="col"><span class="sr">Manual</span></th></tr></thead>
+          <tbody>
+            <tr><td>Input</td><td class="r">−12 to +24 dB · 0</td><td>Drives the signal into the limiter.</td><td class="m"><a href="manual/wirelimit.html#input">Manual</a></td></tr>
+            <tr><td>Ceiling</td><td class="r">−12 to 0 dB · −1.0</td><td>The level nothing gets past. Also drag it on the display.</td><td class="m"><a href="manual/wirelimit.html#ceiling">Manual</a></td></tr>
+            <tr><td>Output</td><td class="r">−12 to +12 dB · 0</td><td>Gain after the limiter.</td><td class="m"><a href="manual/wirelimit.html#output">Manual</a></td></tr>
+            <tr><td>Style</td><td class="r w">7 styles · Allround</td><td>The limiter's character and starting timing.</td><td class="m"><a href="manual/wirelimit.html#style">Manual</a></td></tr>
+            <tr><td>Unity gain</td><td class="r w">On / off · on</td><td>Turns Output down as you push Input.</td><td class="m"><a href="manual/wirelimit.html#unity">Manual</a></td></tr>
+            <tr><td>Delta</td><td class="r w">On / off · off</td><td>Hear only what the limiter removes.</td><td class="m"><a href="manual/wirelimit.html#delta">Manual</a></td></tr>
+            <tr><td>Bypass</td><td class="r w">On / off · off</td><td>Passes audio through untouched, in time.</td><td class="m"><a href="manual/wirelimit.html#bypass">Manual</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ctl-group">
+        <h3>Each band</h3>
+        <table class="ctl">
+          <thead><tr><th scope="col">Control</th><th scope="col">Range · default</th><th scope="col">What it does</th><th scope="col"><span class="sr">Manual</span></th></tr></thead>
+          <tbody>
+            <tr><td>Amount</td><td class="r">−12 to +12 dB · 0</td><td>Moves where this band starts limiting.</td><td class="m"><a href="manual/wirelimit.html#amount">Manual</a></td></tr>
+            <tr><td>Attack</td><td class="r">−100 to +100% · 0</td><td>This band's attack, relative to the global Attack.</td><td class="m"><a href="manual/wirelimit.html#band-timing">Manual</a></td></tr>
+            <tr><td>Release</td><td class="r">−100 to +100% · 0</td><td>This band's release, relative to the global Release.</td><td class="m"><a href="manual/wirelimit.html#band-timing">Manual</a></td></tr>
+            <tr><td>S (solo)</td><td class="r w">On / off · off</td><td>Hear only this band.</td><td class="m"><a href="manual/wirelimit.html#solo">Manual</a></td></tr>
+            <tr><td>M (mute)</td><td class="r w">On / off · off</td><td>Silence this band.</td><td class="m"><a href="manual/wirelimit.html#mute">Manual</a></td></tr>
+            <tr><td>Δ (band delta)</td><td class="r w">On / off · off</td><td>Hear only what this band's limiter removes.</td><td class="m"><a href="manual/wirelimit.html#band-delta">Manual</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ctl-group">
+        <h3>Advanced</h3>
+        <table class="ctl">
+          <thead><tr><th scope="col">Control</th><th scope="col">Range · default</th><th scope="col">What it does</th><th scope="col"><span class="sr">Manual</span></th></tr></thead>
+          <tbody>
+            <tr><td>Lookahead</td><td class="r">0–5 ms · 2 ms</td><td>How far ahead the limiter reacts to a peak.</td><td class="m"><a href="manual/wirelimit.html#lookahead">Manual</a></td></tr>
+            <tr><td>Attack</td><td class="r">0–10 s · set by the style</td><td>How quickly the slow stage reacts.</td><td class="m"><a href="manual/wirelimit.html#attack-release">Manual</a></td></tr>
+            <tr><td>Release</td><td class="r">0–10 s · set by the style</td><td>How quickly the slow stage lets go.</td><td class="m"><a href="manual/wirelimit.html#attack-release">Manual</a></td></tr>
+            <tr><td>Peak mode</td><td class="r w">True peak · Sample · true peak</td><td>Whether the ceiling counts peaks between samples.</td><td class="m"><a href="manual/wirelimit.html#true-peak">Manual</a></td></tr>
+            <tr><td>Link transients</td><td class="r">0–100% · 100%</td><td>How much the channels share fast gain reduction.</td><td class="m"><a href="manual/wirelimit.html#link">Manual</a></td></tr>
+            <tr><td>Link release</td><td class="r">0–100% · 50%</td><td>How much they share it as it recovers.</td><td class="m"><a href="manual/wirelimit.html#link">Manual</a></td></tr>
+            <tr><td>Channels</td><td class="r w">Stereo · Mid-Side · Stereo</td><td>Limit Left and Right, or Mid and Side.</td><td class="m"><a href="manual/wirelimit.html#mid-side">Manual</a></td></tr>
+            <tr><td>Mid, Side</td><td class="r">−12 to +12 dB · 0</td><td>Mid-Side only: limit Mid or Side harder or softer.</td><td class="m"><a href="manual/wirelimit.html#mid-side">Manual</a></td></tr>
+            <tr><td>HPF</td><td class="r">Off, 20–300 Hz · off</td><td>The limiter ignores lows below this. 1 band only.</td><td class="m"><a href="manual/wirelimit.html#hpf">Manual</a></td></tr>
+            <tr><td>Sidechain</td><td class="r w">On / off · off</td><td>Limiting reacts to your DAW's sidechain input.</td><td class="m"><a href="manual/wirelimit.html#sidechain">Manual</a></td></tr>
+            <tr><td>Listen</td><td class="r w">Off · SC · off</td><td>Hear the sidechain signal.</td><td class="m"><a href="manual/wirelimit.html#sidechain">Manual</a></td></tr>
+            <tr><td>Dither</td><td class="r w">Off · 16 · 24 · off</td><td>Dither for the bit depth you export at.</td><td class="m"><a href="manual/wirelimit.html#dither">Manual</a></td></tr>
+            <tr><td>Shaping</td><td class="r w">Off · Light · Strong · off</td><td>Moves dither noise to where it's least audible.</td><td class="m"><a href="manual/wirelimit.html#dither">Manual</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ctl-group">
+        <h3>Bands, quality and latency</h3>
+        <table class="ctl">
+          <thead><tr><th scope="col">Control</th><th scope="col">Range · default</th><th scope="col">What it does</th><th scope="col"><span class="sr">Manual</span></th></tr></thead>
+          <tbody>
+            <tr><td>Bands</td><td class="r">1–4 · 1</td><td>How many bands the audio is split into.</td><td class="m"><a href="manual/wirelimit.html#bands">Manual</a></td></tr>
+            <tr><td>Crossovers</td><td class="r">20 Hz–20 kHz · set per band count</td><td>Where the bands split. Drag them on the spectrum.</td><td class="m"><a href="manual/wirelimit.html#crossovers">Manual</a></td></tr>
+            <tr><td>Oversampling, playing</td><td class="r">1x–32x · 4x</td><td>Quality while you play back.</td><td class="m"><a href="manual/wirelimit.html#oversampling">Manual</a></td></tr>
+            <tr><td>Oversampling, rendering</td><td class="r">1x–256x · 16x</td><td>Quality when your DAW bounces.</td><td class="m"><a href="manual/wirelimit.html#oversampling">Manual</a></td></tr>
+            <tr><td>Low latency</td><td class="r w">On / off · off</td><td>Under 1 ms of delay, for tracking and mixing.</td><td class="m"><a href="manual/wirelimit.html#low-latency">Manual</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ctl-group">
+        <h3>Display, meters and presets</h3>
+        <table class="ctl">
+          <thead><tr><th scope="col">Control</th><th scope="col">Options</th><th scope="col">What it does</th><th scope="col"><span class="sr">Manual</span></th></tr></thead>
+          <tbody>
+            <tr><td>Display view</td><td class="r w">Summed · Per band</td><td>One waveform, or a lane per band.</td><td class="m"><a href="manual/wirelimit.html#display">Manual</a></td></tr>
+            <tr><td>Meter mode</td><td class="r w">Peak · RMS · LUFS</td><td>What the meter panel measures. Opens on LUFS.</td><td class="m"><a href="manual/wirelimit.html#meters">Manual</a></td></tr>
+            <tr><td>Loudness target and Learn</td><td class="r">−9, −14, −16, −23 LUFS or custom</td><td>The line on the LUFS meters, and what Learn aims for.</td><td class="m"><a href="manual/wirelimit.html#learn">Manual</a></td></tr>
+            <tr><td>Presets</td><td class="r w">Factory · User</td><td>Load, save, rename and delete settings.</td><td class="m"><a href="manual/wirelimit.html#presets">Manual</a></td></tr>
+            <tr><td>A/B compare</td><td class="r w">A · B · Copy</td><td>Two slots to compare settings.</td><td class="m"><a href="manual/wirelimit.html#ab">Manual</a></td></tr>
+            <tr><td>Settings</td><td class="r w">Gear icon</td><td>Window size, waveform, peak hold, meter range, tooltips.</td><td class="m"><a href="manual/wirelimit.html#settings">Manual</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="p-cta">
+      <h2>Wirelimit is free. <em>Put it after Wireclip.</em></h2>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/bentwire-audio/bentwire-audio.github.io/releases/download/wirelimit-v0.1.0/Wirelimit-0.1.0-Windows-Setup.exe">Download Wirelimit</a>
+        <a class="btn" href="manual/wirelimit.html">Read the manual</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>© Bentwire</span>
+    <span><a href="ai-disclosure.html">AI Disclosure</a> · Built with JUCE</span>
+  </footer>
+</body>
+</html>

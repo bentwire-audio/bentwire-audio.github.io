@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wirelimit manual · Bentwire</title>
+  <meta name="description" content="How every control in Wirelimit works: styles, the Output section, bands, the Advanced panel, Learn, low latency, oversampling, meters, presets and settings.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="p-wirelimit">
+  <header class="bar">
+    <a class="logo" href="../" aria-label="Bentwire home">BENTWIRE</a>
+    <nav aria-label="Main">
+      <a href="../#plugins">Plugins</a>
+      <a href="../#hub">Hub</a>
+      <a href="wirelimit.html" aria-current="page">Manual</a>
+    </nav>
+  </header>
+
+  <div class="man">
+    <nav class="toc" aria-label="Manuals">
+      <p class="toc-title">Manuals</p>
+      <details class="toc-plugin">
+        <summary><a href="wireclip.html" style="color: inherit; padding: 0">Wireclip</a> <span>Multiband clipper</span></summary>
+        <div class="toc-list">
+          <a href="wireclip.html#signal-flow">How the signal flows</a>
+          <a href="wireclip.html#master">Master</a>
+          <a href="wireclip.html#band">Each band</a>
+          <a href="wireclip.html#quality">Bands and quality</a>
+          <a href="wireclip.html#display">Display and meters</a>
+          <a href="wireclip.html#workflow">Workflow</a>
+        </div>
+      </details>
+      <details class="toc-plugin" open>
+        <summary aria-current="page">Wirelimit <span>Limiter</span></summary>
+        <div class="toc-list">
+      <p>Start</p>
+      <a href="#signal-flow">How the signal flows</a>
+      <a href="#with-wireclip">Using it after Wireclip</a>
+      <a href="#knobs">Using knobs</a>
+      <p>Style and output</p>
+      <a href="#style">Style</a><a href="#input">Input</a><a href="#ceiling">Ceiling</a><a href="#output">Output</a><a href="#unity">Unity gain</a><a href="#delta">Delta</a><a href="#bypass">Bypass</a>
+      <p>Each band</p>
+      <a href="#amount">Amount</a><a href="#band-timing">Attack and Release</a><a href="#solo">Solo</a><a href="#mute">Mute</a><a href="#band-delta">Band delta</a>
+      <p>Advanced</p>
+      <a href="#lookahead">Lookahead</a><a href="#attack-release">Attack and Release</a><a href="#true-peak">Peak mode</a><a href="#link">Link</a><a href="#mid-side">Mid-Side</a><a href="#hpf">Detector high-pass</a><a href="#sidechain">Sidechain</a><a href="#dither">Dither</a>
+      <p>Bands and quality</p>
+      <a href="#bands">Bands</a><a href="#crossovers">Crossovers</a><a href="#oversampling">Oversampling</a><a href="#low-latency">Low latency</a><a href="#latency">Latency</a>
+      <p>Display and meters</p>
+      <a href="#display">Display</a><a href="#meters">Meters</a><a href="#learn">Target and Learn</a>
+      <p>Workflow</p>
+      <a href="#presets">Presets</a><a href="#ab">A/B compare</a><a href="#settings">Settings</a>
+        </div>
+      </details>
+      <p class="toc-soon">More plugins appear here as they're released.</p>
+    </nav>
+
+    <main class="man-body">
+      <h1>Wirelimit manual</h1>
+      <p>Version 0.1.0. Every control in Wirelimit, what it does and how it interacts with the others.</p>
+
+      <h2 id="signal-flow">How the signal flows</h2>
+      <p>Audio passes through Wirelimit in this order:</p>
+      <ol>
+        <li><b>Input</b> sets the level going in.</li>
+        <li>The <b>crossovers</b> split the audio into 1–4 bands. With 1 band this step is skipped.</li>
+        <li>Each band is limited on its own, using the <b>Style</b>, <b>Lookahead</b>, <b>Attack</b> and <b>Release</b>, plus the band's own <b>Amount</b>, Attack and Release offsets.</li>
+        <li>The bands are added back together, honouring <b>Solo</b>, <b>Mute</b> and <b>Δ</b>.</li>
+        <li>A final full-range limiter holds the <b>Ceiling</b>, measured as true peak unless you switch to sample peak.</li>
+        <li><b>Output</b> sets the final level, and <b>Dither</b> comes last.</li>
+      </ol>
+      <p>In <a href="#mid-side">Mid-Side</a> mode, steps 2–4 run on Mid and Side instead of Left and Right, and the signal is turned back into Left and Right before the final stage. The final stage always works on the stereo output, so the ceiling holds whatever the mode.</p>
+      <p>Each limiter has two stages working together: a <b>fast stage</b> that catches transients within the lookahead, and a <b>slow stage</b> that moves more gently, set by Attack and Release. How much of the work each does depends on the style. The display draws them as two lines; see <a href="#display">Display</a>.</p>
+
+      <h3 id="with-wireclip">Using it after Wireclip</h3>
+      <p>Wirelimit has no clipping stage of its own. It is made to sit after Wireclip (or any clipper): the clipper shaves the sharpest peaks, so the limiter has less to do and can stay gentler. A common start is Wireclip taking a few dB off the peaks, then Wirelimit's Allround or Transparent style catching the rest at your ceiling.</p>
+
+      <h3 id="knobs">Using knobs</h3>
+      <ul>
+        <li>Drag up or down to turn a knob. Hold <b>Shift</b> while dragging for fine control.</li>
+        <li><b>Double-click</b> a knob to reset it to its default.</li>
+        <li><b>Right-click</b> a knob to reset it, type an exact value, or copy and paste a value between knobs.</li>
+      </ul>
+
+      <h2 id="style-output">Style and output</h2>
+
+      <h3 id="style">Style</h3>
+      <p class="spec">Seven buttons above the bands · default Allround</p>
+      <p>The style sets the limiter's character: how much of the gain reduction the slow stage takes, how quickly the fast stage recovers, and the starting Attack and Release. Picking a style moves Attack and Release to that style's values; you can adjust them afterwards.</p>
+      <table class="ctl">
+        <thead><tr><th scope="col">Style</th><th scope="col">Attack · Release</th><th scope="col">Character</th></tr></thead>
+        <tbody>
+          <tr><td>Transparent</td><td class="r">30 ms · 600 ms</td><td>Slow, smooth gain changes that try not to be heard. Mastering where the limiter should disappear.</td></tr>
+          <tr><td>Punchy</td><td class="r">40 ms · 250 ms</td><td>Lets the front of each hit through before clamping. Keeps drum snap and impact.</td></tr>
+          <tr><td>Loud</td><td class="r">5 ms · 80 ms</td><td>Fast and dense, for the most level.</td></tr>
+          <tr><td>Allround</td><td class="r">15 ms · 200 ms</td><td>Balanced. A safe first choice on most material.</td></tr>
+          <tr><td>Glue</td><td class="r">50 ms · 1 s</td><td>Gentle and slower, starting a little below the ceiling, with more release movement. Mix buses and stems.</td></tr>
+          <tr><td>Clean</td><td class="r">1 ms · 50 ms</td><td>A plain fast brickwall with no character. Catching peaks on tracks and buses.</td></tr>
+          <tr><td>Warm</td><td class="r">15 ms · 200 ms</td><td>Allround with gentle even-harmonic colour added as it limits.</td></tr>
+        </tbody>
+      </table>
+
+      <p>The Output section on the right holds the main level controls.</p>
+
+      <h3 id="input">Input</h3>
+      <p class="spec">−12 to +24 dB · default 0 dB</p>
+      <p>Gain applied before the limiter. Turning Input up pushes more of the signal into the ceiling, which is how you get more loudness out of Wirelimit. <a href="#learn">Learn</a> sets this knob for you.</p>
+
+      <h3 id="ceiling">Ceiling</h3>
+      <p class="spec">−12 to 0 dB · default −1.0 dB</p>
+      <p>The level nothing gets past. With <a href="#true-peak">Peak mode</a> on True peak, peaks between samples count too. Turn the knob, or drag the amber <b>CEILING</b> tag on the display: the line moves with it.</p>
+      <p class="tip"><b>Output</b> comes after the limiter. Raising Output above 0 dB can put peaks above the ceiling.</p>
+
+      <h3 id="output">Output</h3>
+      <p class="spec">−12 to +12 dB · default 0 dB</p>
+      <p>Gain after the limiter. With Unity gain on, Output is also lowered by however much Input is raised, on top of the value you set here.</p>
+
+      <h3 id="unity">Unity gain</h3>
+      <p class="spec">On or off · default on</p>
+      <p>Turns Output down by as much as you turn Input up, so you can judge what the limiting does to the sound without being fooled by it simply getting louder. Turn it off when you want the extra level.</p>
+
+      <h3 id="delta">Delta</h3>
+      <p class="spec">On or off · default off</p>
+      <p>Plays only what the limiter removes: the input (after Input) minus the limited signal. A banner on the display reminds you it's on. If you hear the music itself in Delta, not just the tips of transients, the limiter is working hard.</p>
+
+      <h3 id="bypass">Bypass</h3>
+      <p class="spec">Power button, top right · default off</p>
+      <p>Passes the input through untouched. The latency stays the same when bypassed, so switching never knocks the track out of time. While bypassed, the output is the unlimited input, so the meters can show peaks above the ceiling.</p>
+
+      <h2 id="band">Each band</h2>
+      <p>Each band has a row with its colour, name and frequency range, three knobs and three switches. With 1 band the row is called Full range. In multiband, bands are coloured low to high: amber, teal, blue, pink.</p>
+
+      <h3 id="amount">Amount</h3>
+      <p class="spec">−12 to +12 dB · default 0 dB</p>
+      <p>Moves where this band starts limiting. At 0 the band limits at the ceiling. Positive values make it start that many dB lower, so it is limited harder; negative values let it run hotter and leave more of the work to the final stage.</p>
+
+      <h3 id="band-timing">Attack and Release (band)</h3>
+      <p class="spec">−100 to +100% · default 0%</p>
+      <p>This band's attack and release, relative to the global <a href="#attack-release">Attack and Release</a>. +100% doubles the global time for this band and −100% takes it to zero. For example, a slower release on the low band avoids bass distortion while the highs recover quickly.</p>
+
+      <h3 id="solo">Solo (S)</h3>
+      <p class="spec">On or off · default off</p>
+      <p>Hear only this band. Solo several bands to hear them together. While any band is soloed, the others are silent and dimmed.</p>
+
+      <h3 id="mute">Mute (M)</h3>
+      <p class="spec">On or off · default off</p>
+      <p>Silences this band. Ignored while another band is soloed.</p>
+
+      <h3 id="band-delta">Band delta (Δ)</h3>
+      <p class="spec">On or off · default off</p>
+      <p>The band plays only what its own limiter removes, instead of its limited signal. Combine it with Solo to hear exactly what one band is losing.</p>
+
+      <h2 id="advanced">Advanced</h2>
+      <p>Click <b>Advanced</b> in the Output section to open the panel over the display. Click it again or press Esc to close it.</p>
+
+      <h3 id="lookahead">Lookahead</h3>
+      <p class="spec">0–5 ms · default 2 ms · Timing</p>
+      <p>How far ahead the band limiters see a peak coming. Longer lookahead lets the gain come down more smoothly before a transient, with less distortion; shorter keeps more of the attack. Changing it doesn't change the latency. In <a href="#low-latency">Low latency</a> mode it is capped at 0.25 ms.</p>
+
+      <h3 id="attack-release">Attack and Release</h3>
+      <p class="spec">0–10 s each · default set by the style · Timing</p>
+      <p>How quickly the slow stage reacts to and recovers from gain reduction. Longer release sounds smoother but can pump; shorter release is louder but can distort low end. Picking a <a href="#style">style</a> resets both to that style's values.</p>
+
+      <h3 id="true-peak">Peak mode</h3>
+      <p class="spec">True peak or Sample · default True peak · Timing</p>
+      <p><b>True peak</b> measures the ceiling between samples as well as on them, the way loudness meters and converters see the signal. <b>Sample</b> only checks the samples themselves, which can let peaks between them go slightly over the ceiling. True peak needs at least 4x oversampling (2x in Low latency), so Wirelimit raises it when needed.</p>
+
+      <h3 id="link">Link transients and Link release</h3>
+      <p class="spec">0–100% each · defaults 100% and 50% · Stereo</p>
+      <p>How much the two channels share gain reduction. At 100% both channels get the same reduction, which keeps the stereo image steady. Lower values let each channel be limited on its own, which can be louder but can make the image move. <b>Link transients</b> applies to the fast stage and <b>Link release</b> to the slow one.</p>
+
+      <h3 id="mid-side">Channels, Mid and Side</h3>
+      <p class="spec">Stereo or Mid-Side · default Stereo · Mid and Side −12 to +12 dB, default 0 · Stereo</p>
+      <p>In <b>Mid-Side</b> mode the bands limit Mid (what's in the centre) and Side (the stereo difference) instead of Left and Right. <b>Mid</b> and <b>Side</b> work like <a href="#amount">Amount</a> for each: positive values limit that part harder. A badge (M/S) shows in the status bar while it's on.</p>
+
+      <h3 id="hpf">Detector high-pass (HPF)</h3>
+      <p class="spec">Off, 20–300 Hz · default off · Detector · 1 band only</p>
+      <p>The limiter ignores everything below this frequency when deciding how much to reduce, while the audio itself is left whole. That stops heavy bass from pulling the rest of the mix down with every kick. The spectrum strip shades the ignored range. With more than one band the crossovers already do this job, so the HPF is off; it is also off while the sidechain drives the limiting.</p>
+
+      <h3 id="sidechain">Sidechain and Listen</h3>
+      <p class="spec">Sidechain on or off · Listen Off or SC · default off · Detector</p>
+      <p>With <b>Sidechain</b> on, the limiting reacts to the signal on Wirelimit's sidechain input instead of its own audio. Route a track to the sidechain in your DAW first. In multiband, each band listens to the same band of the sidechain. <b>Listen</b> plays the sidechain signal so you can check what's arriving. A badge (SC) shows in the status bar, and a banner tells you if Sidechain is on but nothing is connected.</p>
+
+      <h3 id="dither">Dither and Shaping</h3>
+      <p class="spec">Dither Off, 16 or 24 · Shaping Off, Light or Strong · default off · Export</p>
+      <p>When you export at a lower bit depth than your session, the last bits are thrown away, which leaves quiet distortion. Dither replaces it with a little steady noise. Set <b>Dither</b> to the bit depth you're exporting at, on the last plugin of your master chain, and leave it off otherwise. <b>Shaping</b> moves that noise to frequencies where it's harder to hear: Light gently, Strong more. Dither isn't applied while bypassed.</p>
+
+      <h2 id="quality">Bands and quality</h2>
+
+      <h3 id="bands">Bands</h3>
+      <p class="spec">1–4 · default 1 · top bar</p>
+      <p>How many bands the audio is split into. With 1 band Wirelimit is a single full-range limiter. Multiband lets one part of the spectrum be limited without pulling the rest down with it, for example a loud kick no longer ducking the vocal. Changing the band count resets the crossovers to that count's defaults.</p>
+
+      <h3 id="crossovers">Crossovers</h3>
+      <p class="spec">20 Hz–20 kHz · defaults: 2 bands 150 Hz · 3 bands 150 Hz, 2.5 kHz · 4 bands 120 Hz, 1 kHz, 6 kHz</p>
+      <p>Where the bands split. Drag the handles in the spectrum strip under the display; each stays clear of its neighbours. Normally the crossovers are linear phase, so when nothing is limited the bands add back up to the original exactly. In <a href="#low-latency">Low latency</a> mode they switch to minimum phase, which adds almost no delay.</p>
+
+      <h3 id="oversampling">Oversampling</h3>
+      <p class="spec">While playing 1x–32x, default 4x · When rendering 1x–256x, default 16x · status bar, bottom left</p>
+      <p>Limiting fast creates new high frequencies that can fold back down as aliasing. Oversampling runs the limiters at a higher rate to prevent it. Higher settings are cleaner and use more CPU. <b>While playing</b> is used for real-time playback, <b>When rendering</b> when your DAW bounces offline. With true peak on, Wirelimit uses at least 4x (2x in Low latency).</p>
+
+      <h3 id="low-latency">Low latency</h3>
+      <p class="spec">On or off · default off · status bar</p>
+      <p>For tracking and mixing, when the normal delay would be in the way. Low latency mode uses minimum-phase crossovers, a 0.25 ms lookahead and light oversampling (2x at most while playing). Multiband and the true-peak ceiling stay available. The delay drops to 24 samples, 0.5 ms at 48 kHz.</p>
+      <p class="tip">Low latency trades some smoothness for speed: transients are caught with less warning. Switch it off for final mastering.</p>
+
+      <h3 id="latency">Latency</h3>
+      <p>Lookahead, the linear-phase crossovers and the oversampling filters delay the audio, by about 50 ms at 48 kHz with the default settings. The status bar shows the current delay and Wirelimit reports it to your DAW, which compensates so everything stays in time.</p>
+
+      <h2 id="display-meters">Display and meters</h2>
+
+      <h3 id="display">Display</h3>
+      <p class="spec">Summed or Per band · top bar</p>
+      <p>The large display scrolls the last few seconds of audio: the input in grey, the output in violet, and the <b>ceiling</b> as an amber line you can drag. Gain reduction hangs from the top as two lines: <b>Fast GR</b> (solid red) is the total reduction, and <b>Slow GR</b> (dashed pink) is the slow stage's share of it. The readout top right shows the current reduction.</p>
+      <p><b>Per band</b> gives each band its own lane, with its own output and gain-reduction lines and its current reduction. It's greyed out with 1 band, where there's nothing to split.</p>
+      <p>The strip underneath is the input spectrum, shaded by band, with the crossover handles and the detector high-pass range.</p>
+
+      <h3 id="meters">Meters</h3>
+      <p class="spec">Peak, RMS or LUFS · right side · opens on LUFS</p>
+      <ul>
+        <li><b>LUFS</b>: momentary (M) and short-term (S) loudness with your target line, <b>Integrated</b> loudness, loudness range (<b>LRA</b>), the highest <b>True peak</b> so far, <b>PLR</b> (peak-to-loudness ratio: highest true peak minus integrated loudness, which limiting shrinks) and <b>Max GR</b>. <b>Reset</b> starts a new measurement.</li>
+        <li><b>Peak</b>: input L/R, gain reduction (GR) and output L/R. In multiband, one input and one output bar, plus a gain-reduction bar for each band in its colour. <b>Max GR</b> and <b>Max peak</b> hold the largest values so far; click them to reset.</li>
+        <li><b>RMS</b>: average input and output level, with <b>Max GR</b> and <b>PLR</b>.</li>
+      </ul>
+      <p>The status bar also shows the output true peak in dBTP.</p>
+
+      <h3 id="learn">Loudness target and Learn</h3>
+      <p class="spec">−9, −14, −16, −23 LUFS or custom (−40 to 0) · LUFS meter mode</p>
+      <p>The target draws a line on the LUFS meters, and it is what <b>Learn</b> aims for:</p>
+      <ol>
+        <li>Pick a target from the menu above the meters.</li>
+        <li>Press <b>Learn</b> and play the loudest section of your song.</li>
+        <li>Press <b>Stop</b>, or let it stop by itself after 10 seconds.</li>
+        <li>Wirelimit sets <b>Input</b> so that section lands on the target, and tells you the new value.</li>
+      </ol>
+      <p>Learn only moves the Input knob, so undo, A/B and fine-tuning work as normal. If nothing was playing while it listened, it leaves Input alone and says so.</p>
+
+      <h2 id="workflow">Workflow</h2>
+
+      <h3 id="presets">Presets</h3>
+      <p class="spec">Top bar</p>
+      <p>Click the preset name to open the browser. Search by name, pick a factory preset (Master, Mix bus and Drum bus groups) or one of your own. The arrows either side step through every preset.</p>
+      <p><b>Save</b> stores your changes to your own preset, <b>Save as</b> makes a copy, <b>Rename</b> renames it and <b>Delete</b> moves it to the Recycle Bin. Factory presets can't be overwritten, renamed or deleted. Your presets live in <code>Documents\Bentwire Audio\Wirelimit\Presets</code>; open it from <a href="#settings">Settings</a>.</p>
+
+      <h3 id="ab">A/B compare</h3>
+      <p class="spec">Top bar</p>
+      <p>Wirelimit keeps two complete sets of settings, A and B. Click A or B to switch. <b>Copy A → B</b> (or B → A) copies the slot you're in to the other, so you can try a change and compare it with where you started.</p>
+
+      <h3 id="settings">Settings</h3>
+      <p class="spec">Gear icon, top right</p>
+      <ul>
+        <li><b>Window size</b>: 75%, 100%, 125% or 150%.</li>
+        <li><b>Waveform speed</b>: Slow (16 seconds across the display), Normal (8) or Fast (4).</li>
+        <li><b>Waveform display</b>: Full wave (mirrored) or Half wave.</li>
+        <li><b>Peak hold</b>: Off, 3 seconds or Infinite, for the meter hold lines.</li>
+        <li><b>Meter range</b>: show the meters down to −48 or −60 dB.</li>
+        <li><b>Show tooltips</b>: hover hints on every control.</li>
+        <li><b>Open user presets folder</b>, <b>Check for updates</b> and <b>About Wirelimit</b>.</li>
+      </ul>
+    </main>
+  </div>
+
+  <footer>
+    <span>© Bentwire</span>
+    <span><a href="../ai-disclosure.html">AI Disclosure</a> · Built with JUCE</span>
+  </footer>
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bentwire · Free pro-grade audio plugins</title>
-  <meta name="description" content="Free audio plugins by Bentwire. Wireclip is a multiband clipper with linear-phase crossovers, six clip curves and up to 256x oversampling. No account, no license key.">
+  <meta name="description" content="Free audio plugins by Bentwire. Wireclip is a multiband clipper and Wirelimit a true-peak lookahead limiter, both with linear-phase crossovers and up to 256x oversampling. No account, no license key.">
   <link rel="preload" href="fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="expect" href="#tile-wireclip" blocking="render">
@@ -37,6 +37,19 @@
         </div>
       </article>
 
+      <article class="tile feature p-wirelimit" id="tile-wirelimit">
+        <img src="img/wirelimit.png" alt="" width="1200" height="720" style="view-transition-name: wirelimit-shot">
+        <div class="tile-body">
+          <h2><a href="wirelimit.html" style="view-transition-name: wirelimit-title">Wirelimit</a></h2>
+          <p class="tile-tag">Limiter</p>
+          <p class="tile-meta"><span class="mono">v0.1.0</span> · VST3 · Windows · <span class="mono">$0</span></p>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/bentwire-audio/bentwire-audio.github.io/releases/download/wirelimit-v0.1.0/Wirelimit-0.1.0-Windows-Setup.exe">Download</a>
+            <a class="btn" href="wirelimit.html">Learn more</a>
+          </div>
+        </div>
+      </article>
+
       <div class="tile-row">
         <article class="tile">
           <img src="img/hub.png" alt="" width="700" height="716">
@@ -60,20 +73,29 @@
         <p>Every Bentwire plugin is free to download and use, with no account, trial or license key. Install and update them all with Bentwire Hub.</p>
       </div>
       <table class="sheet">
-        <thead><tr><th scope="col">Plugin</th><th scope="col">Bands</th><th scope="col">Crossover</th><th scope="col">Oversampling</th><th scope="col">Clip curves</th><th scope="col">Metering</th><th scope="col">Price</th></tr></thead>
+        <thead><tr><th scope="col">Plugin</th><th scope="col">Bands</th><th scope="col">Crossover</th><th scope="col">Oversampling</th><th scope="col">Character</th><th scope="col">Metering</th><th scope="col">Price</th></tr></thead>
         <tbody>
           <tr class="live" data-plugin-row="wireclip">
             <td class="name"><a class="open" href="wireclip.html">Wireclip</a><small>Multiband clipper · v0.1.0</small></td>
             <td class="mono" data-k="Bands">1–4</td>
             <td data-k="Crossover">Linear phase</td>
             <td class="mono" data-k="Oversampling">32x live · 256x render</td>
-            <td data-k="Clip curves">6 per band, plus a master clipper</td>
+            <td data-k="Character">6 clip curves per band, plus a master clipper</td>
             <td data-k="Metering">Peak · RMS · LUFS · true peak</td>
+            <td class="price" data-k="Price">$0</td>
+          </tr>
+          <tr class="live p-wirelimit" data-plugin-row="wirelimit">
+            <td class="name"><a class="open" href="wirelimit.html">Wirelimit</a><small>Limiter · v0.1.0</small></td>
+            <td class="mono" data-k="Bands">1–4</td>
+            <td data-k="Crossover">Linear phase · minimum phase in Low latency</td>
+            <td class="mono" data-k="Oversampling">32x live · 256x render</td>
+            <td data-k="Character">7 limiter styles, true-peak ceiling</td>
+            <td data-k="Metering">Peak · RMS · LUFS · true peak · PLR</td>
             <td class="price" data-k="Price">$0</td>
           </tr>
           <tr class="next">
             <td class="name">Next plugin<small>In development</small></td>
-            <td data-k="Bands">—</td><td data-k="Crossover">—</td><td data-k="Oversampling">—</td><td data-k="Clip curves">—</td><td data-k="Metering">—</td>
+            <td data-k="Bands">—</td><td data-k="Crossover">—</td><td data-k="Oversampling">—</td><td data-k="Character">—</td><td data-k="Metering">—</td>
             <td class="price mono" data-k="Price">$0</td>
           </tr>
         </tbody>

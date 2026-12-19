@@ -22,10 +22,31 @@
           ]
         }
       ],
-      "url": "https://github.com/bentwire-audio/bentwire-audio.github.io/releases/download/wireclip-v0.1.0/Wireclip-0.1.0-Windows-Setup.exe",
       "sha256": "4f21603a1212573fb301fd95edc22e83e4013e28a5d346f215e1f22b2a22bd24",
       "size": 5528542,
+      "url": "https://github.com/bentwire-audio/bentwire-audio.github.io/releases/download/wireclip-v0.1.0/Wireclip-0.1.0-Windows-Setup.exe",
       "screenshot": "https://bentwire-audio.github.io/img/wireclip.png"
+    },
+    {
+      "id": "wirelimit",
+      "name": "Wirelimit",
+      "type": "Limiter",
+      "description": "1–4 band lookahead limiting with 7 styles, true peak, up to 256x oversampling and LUFS metering.",
+      "version": "0.1.0",
+      "status": "available",
+      "appId": "{9F587B72-04E4-43AD-9F92-15A9C3F745B7}",
+      "notes": [
+        {
+          "version": "0.1.0",
+          "items": [
+            "First release"
+          ]
+        }
+      ],
+      "sha256": "82692ad4d3d71039cc0e8409db74ab17e88d0273f2ae19381b744d85bd14e18a",
+      "size": 4831058,
+      "url": "https://github.com/bentwire-audio/bentwire-audio.github.io/releases/download/wirelimit-v0.1.0/Wirelimit-0.1.0-Windows-Setup.exe",
+      "screenshot": "https://bentwire-audio.github.io/img/wirelimit.png"
     }
   ]
 }
